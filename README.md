@@ -17,14 +17,12 @@ MonsterASP: website > Scripting > Environment variables, then Restart applicatio
 | `SELF_URL` | Public address of this app, such as `https://yoursite.runasp.net` |
 | `PING_WINDOW_MINUTES` | Optional, default 20 |
 
-## GitHub settings
+## Deploy
 
-Settings > Secrets and variables > Actions.
+MonsterASP: website > Git deploy > Build .NET app, with this repository and branch `main`.
+After a code change, push to `main`, then click Build & publish.
 
-| Kind | Name | Value |
-|---|---|---|
-| Variable | `SITE_NAME` | `siteXXXX`, from website > Deploy |
-| Variable | `APP_URL` | Same as `SELF_URL` |
-| Secret | `DEPLOY_PASSWORD` | Web Deploy password, from website > Deploy (enable WebDeploy first) |
+## Wake-up
 
-`deploy.yml` deploys each push to `main`. `wake.yml` calls the app 5 times a day in case it stopped.
+`wake.yml` calls the app every 3 hours in case it stopped. It reads the address from the
+repository variable `APP_URL` (Settings > Secrets and variables > Actions > Variables).
