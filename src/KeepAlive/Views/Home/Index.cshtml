@@ -1,0 +1,35 @@
+@model List<Project>
+<header>
+    <h1>KeepAlive</h1>
+    <form asp-action="Logout" method="post"><button>Log out</button></form>
+</header>
+@if (TempData["Error"] is string error)
+{
+    <p role="alert">@error</p>
+}
+<form asp-action="Add" method="post" class="row">
+    <label>Project name <input name="name" maxlength="100" required></label>
+    <label>Health URL <input name="url" type="url" maxlength="500" placeholder="https://" required></label>
+    <button>Add</button>
+</form>
+<div class="scroll">
+<table>
+    <thead><tr><th>Project</th><th>URL</th><th>Last ping</th><th>Result</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var p in Model)
+    {
+        <tr>
+            <td>@p.Name</td>
+            <td><a href="@p.Url" rel="noreferrer">@p.Url</a></td>
+            <td>@if (p.LastPingUtc is { } t) { <time datetime="@t.ToString("s")Z">@t.ToString("s")Z</time> } else { <text>Waiting</text> }</td>
+            <td>@p.LastResult</td>
+            <td><form asp-action="Delete" asp-route-id="@p.Id" method="post"><button aria-label="Delete @p.Name">Delete</button></form></td>
+        </tr>
+    }
+    </tbody>
+</table>
+</div>
+<script>
+    // Show times in the visitor's own locale and time zone.
+    document.querySelectorAll('time').forEach(t => t.textContent = new Date(t.dateTime).toLocaleString());
+</script>

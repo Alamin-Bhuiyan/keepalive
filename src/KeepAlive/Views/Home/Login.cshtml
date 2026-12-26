@@ -1,0 +1,10 @@
+<h1>KeepAlive</h1>
+@if (ViewData["Error"] is string error)
+{
+    <p role="alert">@error</p>
+}
+<form asp-action="Login" method="post" class="row">
+    <label>ID <input name="id" autocomplete="username" required autofocus></label>
+    <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+    <button>Log in</button>
+</form>

@@ -1,0 +1,19 @@
+name: Wake
+
+# Restarts the app if it stopped. The app keeps itself awake between runs.
+on:
+  schedule:
+    - cron: "17 0,5,10,15,20 * * *" # UTC
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  wake:
+    if: vars.APP_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - env:
+          APP_URL: ${{ vars.APP_URL }}
+        run: curl -sS --fail --retry 5 --retry-delay 10 --retry-all-errors --max-time 90 "$APP_URL/health"
